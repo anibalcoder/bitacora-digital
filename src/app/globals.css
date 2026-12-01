@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f1f2ec;
+  --surface: #f9f9f5;
+  --wash: #e7e9e1;
+  --ink: #15181b;
+  --muted: #5c6259;
+  --line: #d2d5cb;
+  --signal: #1f35c7;
+  --on-signal: #f4f5ee;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d0f12;
+    --surface: #14171b;
+    --wash: #171b20;
+    --ink: #eceee7;
+    --muted: #9ba196;
+    --line: #2a2f38;
+    --signal: #a9b5ff;
+    --on-signal: #0d0f12;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-spline-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    background-color: var(--paper);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--signal);
+    color: var(--on-signal);
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 2rem;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .heading-xl {
+    font-size: clamp(2.25rem, 6vw, 5.1rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+
+  .heading-section {
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.038em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 50;
+    transform: translateY(calc(-100% - 1.5rem));
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .article-body {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.78;
+  }
+
+  .article-body > :first-child {
+    margin-top: 0;
+  }
+
+  .article-body > * + * {
+    margin-top: 1.5em;
+  }
+
+  .article-body > p:first-child {
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+
+  .article-body p {
+    text-wrap: pretty;
+  }
+
+  .article-body h2 {
+    margin-top: 2.6rem;
+    font-size: clamp(1.4rem, 2vw, 1.65rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .article-body strong {
+    font-weight: 650;
+  }
+
+  .article-body ul,
+  .article-body ol {
+    padding-left: 1.3rem;
+  }
+
+  .article-body ul {
+    list-style: square;
+  }
+
+  .article-body ol {
+    list-style: decimal;
+  }
+
+  .article-body li + li {
+    margin-top: 0.75em;
+  }
+
+  .article-body li::marker {
+    color: var(--signal);
+  }
+
+  .article-body ol li::marker {
+    font-family: var(--font-spline-mono), ui-monospace, monospace;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .article-body a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition:
+      color 160ms ease,
+      text-decoration-color 160ms ease;
+  }
+
+  .article-body a:hover {
+    color: var(--signal);
+    text-decoration-color: var(--signal);
+  }
+
+  .article-body img {
+    border: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
